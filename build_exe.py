@@ -16,18 +16,30 @@ def build():
         print("[INFO] PyInstaller non trouvé. Installation en cours...")
         subprocess.check_call([sys.executable, "-m", "pip", "install", "pyinstaller"])
     
-    # Exclude unused heavy standard library modules to reduce binary size (Mo)
+    # Exclude unused standard library and PIL modules to maximize size reduction (Mo)
     excludes = [
-        "unittest", "doctest", "pydoc", "sqlite3",
-        "curses", "setuptools", "distutils", "tkinter.test"
+        # Unused standard modules
+        "unittest", "doctest", "pydoc", "sqlite3", "curses", "setuptools", "distutils",
+        "email", "html", "http", "xmlrpc", "urllib", "ftplib", "poplib", "imaplib", "smtplib",
+        "asyncio", "multiprocessing", "concurrent", "lib2to3", "pygments", "tkinter.test",
+        # Unused PIL image format plugins (App only needs PNG, BMP, JPG, JPEG)
+        "PIL.PdfImagePlugin", "PIL.EpsImagePlugin", "PIL.FtkImagePlugin",
+        "PIL.GimpPaletteFile", "PIL.GimpGradientFile", "PIL.IcnsImagePlugin",
+        "PIL.IptcImagePlugin", "PIL.McIdasImagePlugin", "PIL.MicImagePlugin",
+        "PIL.MpoImagePlugin", "PIL.PcdImagePlugin", "PIL.PcxImagePlugin",
+        "PIL.PixarImagePlugin", "PIL.PsdImagePlugin", "PIL.SgiImagePlugin",
+        "PIL.SpiderImagePlugin", "PIL.SunImagePlugin", "PIL.TgaImagePlugin",
+        "PIL.TiffImagePlugin", "PIL.WmfImagePlugin", "PIL.XbmImagePlugin",
+        "PIL.XpmImagePlugin", "PIL.XVThumbImagePlugin"
     ]
     
-    # Base Command
+    # Base Command with bytecode optimization (--optimize 2)
     cmd = [
         "pyinstaller",
         "--noconfirm",
         "--onefile",
         "--windowed",
+        "--optimize", "2",
         "--noupx",
         "--name", "GeestuPic"
     ]
