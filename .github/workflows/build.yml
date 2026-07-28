@@ -3,6 +3,7 @@ name: Build Application Executables
 on:
   push:
     branches: [ main, develop ]
+    tags: [ 'v*' ]
   pull_request:
     branches: [ main, develop ]
   release:
@@ -56,10 +57,11 @@ jobs:
           path: dist/${{ matrix.asset_name }}
 
       - name: Publish to GitHub Release Assets
-        if: github.event_name == 'release'
+        if: github.event_name == 'release' || startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
           files: dist/${{ matrix.asset_name }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
 
