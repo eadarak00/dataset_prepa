@@ -40,5 +40,15 @@ Cette première version officielle (Release v1.0.0) apporte une solution complè
 | Fichier à télécharger | Système d'exploitation | Description |
 | :--- | :--- | :--- |
 | **`GeestuPic-Windows.exe`** | **Windows 10 / 11** | Application autonome (Double-cliquer pour exécuter) |
+| **`GeestuPic-Windows-Portable.zip`** | **Windows 10 / 11** | Version portable ZIP (Évite les alertes Defender) |
 | **`GeestuPic-Linux`** | **Linux (Ubuntu, Debian, Fedora)** | Binaire autonome (`chmod +x GeestuPic-Linux` puis exécution) |
 | **`Source code (zip / tar.gz)`** | **Tous systèmes** | Code source complet avec scripts `launch.bat` et `launch.sh` |
+
+---
+
+## Empreintes Numériques de Sécurité (SHA-256 Checksums)
+
+| Artefact de Release | Taille | Empreinte SHA-256 |
+| :--- | :--- | :--- |
+| **`GeestuPic-Windows.exe`** | **18.4 MB** | `836b0cd9dd372fc70884bc839c43bcbb0ae1706a3faa1cbe7a616e6fe1992ef1` |
+| **`GeestuPic-Linux`** | **29.0 MB** | `738d76bbf2983c4828668e334a8eb027742d810190db82792e04eae453ec4d41` |

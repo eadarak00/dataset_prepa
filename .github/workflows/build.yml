@@ -42,16 +42,16 @@ jobs:
       - name: Build with PyInstaller (Linux)
         if: runner.os == 'Linux'
         run: |
-          pyinstaller --noconfirm --onefile --windowed --strip --exclude-module unittest --exclude-module doctest --exclude-module pydoc --exclude-module sqlite3 --exclude-module curses --name GeestuPic app.py
+          pyinstaller --noconfirm --onefile --windowed --optimize 2 --strip --exclude-module unittest --exclude-module doctest --exclude-module pydoc --exclude-module sqlite3 --exclude-module curses --exclude-module email --exclude-module html --exclude-module http --exclude-module xmlrpc --exclude-module urllib --exclude-module asyncio --exclude-module multiprocessing --exclude-module PIL.PdfImagePlugin --exclude-module PIL.EpsImagePlugin --exclude-module PIL.TiffImagePlugin --name GeestuPic app.py
           mv dist/GeestuPic dist/GeestuPic-Linux
 
       - name: Build with PyInstaller (Windows)
         if: runner.os == 'Windows'
         shell: cmd
         run: |
-          pyinstaller --noconfirm --onedir --windowed --noupx --exclude-module unittest --exclude-module doctest --exclude-module pydoc --exclude-module sqlite3 --exclude-module curses --version-file file_version_info.txt --name GeestuPic app.py
-          powershell Compress-Archive -Path dist\GeestuPic\* -DestinationPath dist\GeestuPic-Windows-Portable.zip
-          pyinstaller --noconfirm --onefile --windowed --noupx --exclude-module unittest --exclude-module doctest --exclude-module pydoc --exclude-module sqlite3 --exclude-module curses --version-file file_version_info.txt --name GeestuPic app.py
+          pyinstaller --noconfirm --onedir --windowed --optimize 2 --noupx --exclude-module unittest --exclude-module doctest --exclude-module pydoc --exclude-module sqlite3 --exclude-module curses --exclude-module email --exclude-module html --exclude-module http --exclude-module xmlrpc --exclude-module urllib --exclude-module asyncio --exclude-module multiprocessing --exclude-module PIL.PdfImagePlugin --exclude-module PIL.EpsImagePlugin --exclude-module PIL.TiffImagePlugin --version-file file_version_info.txt --name GeestuPic app.py
+          powershell Compress-Archive -Path dist\GeestuPic\* -DestinationPath dist\GeestuPic-Windows-Portable.zip -CompressionLevel Optimal
+          pyinstaller --noconfirm --onefile --windowed --optimize 2 --noupx --exclude-module unittest --exclude-module doctest --exclude-module pydoc --exclude-module sqlite3 --exclude-module curses --exclude-module email --exclude-module html --exclude-module http --exclude-module xmlrpc --exclude-module urllib --exclude-module asyncio --exclude-module multiprocessing --exclude-module PIL.PdfImagePlugin --exclude-module PIL.EpsImagePlugin --exclude-module PIL.TiffImagePlugin --version-file file_version_info.txt --name GeestuPic app.py
           ren dist\GeestuPic.exe GeestuPic-Windows.exe
 
       - name: Upload Single Executable Artifact
