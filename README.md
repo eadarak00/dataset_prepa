@@ -134,70 +134,66 @@ lisc_converter/
 
 ---
 
-# Installation & Lancement (Multiplateforme)
+# Installation & Lancement Simplifiés (Windows & Linux)
 
-L'application est 100% compatible **Windows** et **Linux / macOS**.
+L'application est conçue pour être accessible à **tous les utilisateurs**, qu'ils soient développeurs ou non-techniciens.
 
 ---
 
-## 🚀 Méthode 1 : Lancement rapide en 1 clic (Recommandé)
+## ⚡ Option 1 : Téléchargement direct (Aucune installation / Sans Python)
+
+> **Destiné aux utilisateurs finaux (Non-techniciens, Chercheurs, Biologistes)**
+
+1. Allez sur la page des **[Releases GitHub](https://github.com/eadarak00/dataset_prepa/releases)**.
+2. Téléchargez la version correspondant à votre système :
+   - **Windows** : Téléchargez `GeestuPic-Windows.exe`
+   - **Linux** : Téléchargez `GeestuPic-Linux`
+3. **Double-cliquez** sur le fichier pour lancer l'application immédiatement !
+*(Aucune installation de Python ni de dépendance n'est requise).*
+
+---
+
+## 🚀 Option 2 : Lancement en 1 clic via Script
+
+> **Destiné aux utilisateurs ayant cloné le projet**
 
 ### 🪟 Sur Windows :
-Double-cliquez simplement sur le fichier **`launch.bat`** (ou lancez-le en invite de commande) :
-```cmd
-launch.bat
-```
-*(Le script crée l'environnement virtuel `.venv`, installe les dépendances et lance l'application automatiquement).*
-
----
+Double-cliquez sur le fichier **`launch.bat`** :
+*(Le script crée l'environnement virtuel, installe automatiquement les dépendances et lance l'interface).*
 
 ### 🐧 Sur Linux / macOS :
-Rendez le script exécutable et lancez **`launch.sh`** :
+Ouvrez un terminal et exécutez :
 ```bash
-chmod +x launch.sh
 ./launch.sh
 ```
 
 ---
 
-## 🐍 Méthode 2 : Lancement manuel via Python
+## 🐍 Option 3 : Lancement manuel via Python
 
-### 1. Cloner le projet
 ```bash
+# 1. Cloner le projet
 git clone https://github.com/eadarak00/dataset_prepa.git
 cd dataset_prepa
-```
 
-### 2. Créer et activer l'environnement virtuel
-- **Linux / macOS :**
-  ```bash
-  python3 -m venv .venv
-  source .venv/bin/activate
-  ```
-- **Windows :**
-  ```cmd
-  python -m venv .venv
-  .venv\Scripts\activate.bat
-  ```
+# 2. Créer et activer l'environnement virtuel
+python3 -m venv .venv
+source .venv/bin/activate  # Sur Windows: .venv\Scripts\activate.bat
 
-### 3. Installer les dépendances & Lancer
-```bash
+# 3. Installer et lancer
 pip install -r requirements.txt
 python app.py
 ```
 
 ---
 
-## 📦 Méthode 3 : Générer un exécutable autonome (.exe / binaire Linux)
+## 📦 Option 4 : Compiler votre propre exécutable local
 
-Pour distribuer l'application sous forme de fichier `.exe` (Windows) ou binaire (Linux) ne nécessitant **aucune installation de Python** :
-
+Pour générer vous-même un fichier `.exe` ou un binaire Linux :
 ```bash
-pip install pyinstaller
-pyinstaller --noconfirm --onefile --windowed --name GeistuPic app.py
+python build_exe.py
 ```
-L'exécutable généré se trouve dans le dossier **`dist/`**.
-*(Une action GitHub Actions `.github/workflows/build.yml` est également configurée pour compiler automatiquement les exécutables lors des releases).*
+Le fichier généré sera disponible dans le dossier **`dist/`**.
 
 ---
 
