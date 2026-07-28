@@ -17,9 +17,9 @@ jobs:
         os: [ubuntu-latest, windows-latest]
         include:
           - os: ubuntu-latest
-            asset_name: geestu-pic-linux
+            asset_name: GeestuPic-Linux
           - os: windows-latest
-            asset_name: geestu-pic-windows.exe
+            asset_name: GeestuPic-Windows.exe
 
     steps:
       - name: Checkout repository
@@ -39,15 +39,27 @@ jobs:
       - name: Build with PyInstaller (Linux)
         if: runner.os == 'Linux'
         run: |
-          pyinstaller --noconfirm --onefile --windowed --name GeistuPic app.py
+          pyinstaller --noconfirm --onefile --windowed --name GeestuPic app.py
+          mv dist/GeestuPic dist/GeestuPic-Linux
 
       - name: Build with PyInstaller (Windows)
         if: runner.os == 'Windows'
+        shell: cmd
         run: |
-          pyinstaller --noconfirm --onefile --windowed --name GeistuPic app.py
+          pyinstaller --noconfirm --onefile --windowed --name GeestuPic app.py
+          ren dist\GeestuPic.exe GeestuPic-Windows.exe
 
       - name: Upload Artifacts
         uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.asset_name }}
-          path: dist/*
+          path: dist/${{ matrix.asset_name }}
+
+      - name: Publish to GitHub Release Assets
+        if: github.event_name == 'release'
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/${{ matrix.asset_name }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+

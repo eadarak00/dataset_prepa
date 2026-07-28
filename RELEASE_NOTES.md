@@ -13,7 +13,7 @@ Cette première version officielle (Release v1.0.0) apporte une solution complè
 
 ## Fonctionnalités Incluses
 
-### 1. Conversion d'Images Microscopiques (BMP vers PNG)
+### 1. Conversion d'Images Microscopiques
 - Conversion par lots sans perte de qualité.
 - Traitement multithreadé asynchrone pour préserver la réactivité de l'interface utilisateur.
 - Préservation et synchronisation automatique des fichiers d'annotations XML associées.
