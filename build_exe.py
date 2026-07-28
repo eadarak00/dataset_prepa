@@ -6,7 +6,7 @@ import subprocess
 
 def build():
     print("=========================================")
-    print("   Génération de l'exécutable GeistuPic")
+    print("   Génération de l'exécutable GeestuPic")
     print("=========================================")
     
     # Check PyInstaller
@@ -22,15 +22,15 @@ def build():
         "--noconfirm",
         "--onefile",
         "--windowed",
-        "--name", "GeistuPic",
+        "--name", "GeestuPic",
         "app.py"
     ]
     
     print(f"[INFO] Lancement de la compilation : {' '.join(cmd)}")
     subprocess.check_call(cmd)
     
-    print("\n✅ Compilation terminée avec succès !")
-    print("📁 Le fichier exécutable se trouve dans le dossier : dist/")
+    print("\n Compilation terminée avec succès !")
+    print(" Le fichier exécutable se trouve dans le dossier : dist/")
 
 if __name__ == "__main__":
     build()
