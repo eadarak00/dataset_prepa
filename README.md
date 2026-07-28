@@ -25,13 +25,19 @@ Cette méthode est la plus simple et la plus rapide. Elle ne nécessite aucune i
 
 1. Rendez-vous sur la page des **[Releases GitHub](https://github.com/eadarak00/dataset_prepa/releases)**.
 2. Téléchargez le fichier correspondant à votre système d'exploitation :
-   - **Windows** : Téléchargez `GeestuPic-Windows.exe`
+   - **Windows (Fichier unique)** : Téléchargez `GeestuPic-Windows.exe`
+   - **Windows (Version Portable ZIP - Évite SmartScreen)** : Téléchargez `GeestuPic-Windows-Portable.zip`
    - **Linux** : Téléchargez `GeestuPic-Linux`
 3. Exécution :
    - **Sur Windows** : Double-cliquez sur `GeestuPic-Windows.exe`.
    - **Sur Linux** : Rendez le fichier exécutable (`chmod +x GeestuPic-Linux`) puis lancez-le (`./GeestuPic-Linux`).
 
----
+> [!NOTE]
+> **Avertissement Windows Defender / SmartScreen (Faux-Positif) :**  
+> Les fichiers `.exe` générés via PyInstaller et non signés numériquement peuvent être bloqués par Windows Defender (ex: *"Fichier contient un virus"* ou *"Windows a protégé votre ordinateur"*).  
+> **Il s'agit d'un faux-positif connu des exécutables Python.**  
+> - Pour exécuter : cliquez sur **Informations complémentaires** puis **Exécuter quand même**, ou autorisez le fichier dans l'historique de protection de Windows Defender.  
+> - **Alternative recommandée** : Utilisez la **Méthode 2 (`launch.bat`)**, qui ne déclenche aucun blocage antivirus.
 
 ### Méthode 2 : Lancement en 1 Clic via Script Automatique
 

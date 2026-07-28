@@ -42,27 +42,38 @@ jobs:
       - name: Build with PyInstaller (Linux)
         if: runner.os == 'Linux'
         run: |
-          pyinstaller --noconfirm --onefile --windowed --name GeestuPic app.py
+          pyinstaller --noconfirm --onefile --windowed --strip --exclude-module unittest --exclude-module doctest --exclude-module pydoc --exclude-module sqlite3 --exclude-module curses --name GeestuPic app.py
           mv dist/GeestuPic dist/GeestuPic-Linux
 
       - name: Build with PyInstaller (Windows)
         if: runner.os == 'Windows'
         shell: cmd
         run: |
-          pyinstaller --noconfirm --onefile --windowed --name GeestuPic app.py
+          pyinstaller --noconfirm --onedir --windowed --noupx --exclude-module unittest --exclude-module doctest --exclude-module pydoc --exclude-module sqlite3 --exclude-module curses --version-file file_version_info.txt --name GeestuPic app.py
+          powershell Compress-Archive -Path dist\GeestuPic\* -DestinationPath dist\GeestuPic-Windows-Portable.zip
+          pyinstaller --noconfirm --onefile --windowed --noupx --exclude-module unittest --exclude-module doctest --exclude-module pydoc --exclude-module sqlite3 --exclude-module curses --version-file file_version_info.txt --name GeestuPic app.py
           ren dist\GeestuPic.exe GeestuPic-Windows.exe
 
-      - name: Upload Artifacts
+      - name: Upload Single Executable Artifact
         uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.asset_name }}
           path: dist/${{ matrix.asset_name }}
 
+      - name: Upload Windows Portable Zip Artifact
+        if: runner.os == 'Windows'
+        uses: actions/upload-artifact@v4
+        with:
+          name: GeestuPic-Windows-Portable.zip
+          path: dist/GeestuPic-Windows-Portable.zip
+
       - name: Publish to GitHub Release Assets
         if: github.event_name == 'release' || startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
-          files: dist/${{ matrix.asset_name }}
+          files: |
+            dist/${{ matrix.asset_name }}
+            dist/*.zip
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
