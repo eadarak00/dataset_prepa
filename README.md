@@ -1,147 +1,142 @@
 # Dataset Preparation Tool (Geestu-Pic)
 
-Application desktop de préparation, normalisation et structuration de jeux de données d'images médicales et biologiques (notamment le dataset **LISC - Lymphocyte Image Segmentation Collection**).
-
-Ce logiciel permet d'automatiser le traitement des images microscopiques (conversion BMP vers PNG sans perte), la gestion synchrone des fichiers d'annotations XML, la validation de structure, l'organisation automatique ainsi que la division des données en sous-ensembles d'entraînement, de validation et de test (train / val / test).
+Application desktop de préparation, normalisation et structuration de jeux de données.
 
 ---
 
-## Objectifs et Fonctionnalités
+## Guide d'Installation et d'Exécution
 
-### Conversion d'Images & Traitement Asynchrone
-- Conversion batch des images du format BMP vers PNG sans perte de qualité.
-- Préservation intégrale des résolutions originales.
-- Exécution asynchrone multithreadée garantissant une interface fluide sans blocage.
+L'application est entièrement compatible avec les systèmes **Windows** et **Linux**. Plusieurs méthodes sont proposées selon votre profil d'utilisateur.
 
-### Maintien de l'Intégrité des Annotations
-- Synchronisation automatique entre les images converties (`.png`) et leurs annotations associées (`.xml`).
-- Structuration automatique des répertoires de sortie (`images/` et `annotations/`).
+### Choisir la méthode adaptée à votre besoin
 
-### Outils de Préparation de Dataset
-- **Validation de Dataset** : Vérification de la correspondance 1:1 entre images et annotations.
-- **Organisation & Renommage** : Renommage séquentiel et structuré des éléments du dataset.
-- **Division de Dataset (Split)** : Répartition personnalisée des données en ensembles `train`, `val` et `test`.
+| Profil utilisateur | Méthode recommandée | Prérequis |
+| :--- | :--- | :--- |
+| **Utilisateur non-technicien / Chercheur** | **Méthode 1 : Exécutable autonome** | Aucun (Pas besoin de Python) |
+| **Utilisateur ayant cloné le dépôt** | **Méthode 2 : Script 1-clic** | Python 3.8+ préinstallé |
+| **Développeur / Contributeur** | **Méthode 3 : Installation Python** | Python 3.8+, Git |
+| **Créateur de distribution** | **Méthode 4 : Compilation autonome** | PyInstaller |
 
 ---
 
-## Installation et Utilisation
+### Méthode 1 : Exécutable Autonome (Sans installation / Sans Python)
 
-L'application est compatible avec les systèmes **Windows** et **Linux**.
+Cette méthode est la plus simple et la plus rapide. Elle ne nécessite aucune installation de Python ni aucune configuration technique.
 
-### Option 1 : Exécutable Autonome (Recommandé pour utilisateurs non-techniciens)
-
-Cette option ne nécessite aucune installation préalable de Python ou de dépendances.
-
-1. Téléchargez la dernière version correspondant à votre système d'exploitation depuis la section **Releases** du dépôt GitHub :
-   - **Windows** : `GeestuPic-Windows.exe`
-   - **Linux** : `GeestuPic-Linux`
-2. Exécutez le fichier téléchargé pour lancer l'application immédiatement.
+1. Rendez-vous sur la page des **[Releases GitHub](https://github.com/eadarak00/dataset_prepa/releases)**.
+2. Téléchargez le fichier correspondant à votre système d'exploitation :
+   - **Windows** : Téléchargez `GeestuPic-Windows.exe`
+   - **Linux** : Téléchargez `GeestuPic-Linux`
+3. Exécution :
+   - **Sur Windows** : Double-cliquez sur `GeestuPic-Windows.exe`.
+   - **Sur Linux** : Rendez le fichier exécutable (`chmod +x GeestuPic-Linux`) puis lancez-le (`./GeestuPic-Linux`).
 
 ---
 
-### Option 2 : Lancement Automatique via Script (Utilisateurs du dépôt)
+### Méthode 2 : Lancement en 1 Clic via Script Automatique
+
+Si vous avez téléchargé ou cloné le code source du projet, des scripts de lancement automatique gèrent la création de l'environnement virtuel et l'installation des dépendances à votre place.
 
 #### Sur Windows
-Exécutez le script d'initialisation automatique :
+Double-cliquez sur le fichier **`launch.bat`** ou exécutez-le dans une invite de commande :
 ```cmd
 launch.bat
 ```
 
-#### Sur Linux
-Rendez le script exécutable et lancez-le :
+#### Sur Linux / macOS
+Ouvrez un terminal dans le dossier du projet et exécutez :
 ```bash
 chmod +x launch.sh
 ./launch.sh
 ```
-*Le script se charge de créer l'environnement virtuel `.venv`, d'installer les dépendances requises et d'exécuter l'application.*
+
+*Le script vérifie la présence de Python, crée l'environnement virtuel `.venv`, installe la bibliothèque `Pillow` et démarre l'application.*
 
 ---
 
-### Option 3 : Lancement Manuel via Python
+### Méthode 3 : Installation Manuel via Python (Mode Développeur)
 
-#### 1. Clonage du dépôt
+Pour installer et exécuter l'application manuellement dans un environnement virtuel Python dédié :
+
+#### 1. Clonage du dépôt Git
 ```bash
 git clone https://github.com/eadarak00/dataset_prepa.git
 cd dataset_prepa
 ```
 
 #### 2. Création et activation de l'environnement virtuel
-- **Linux / macOS** :
+- **Sur Linux / macOS** :
   ```bash
   python3 -m venv .venv
   source .venv/bin/activate
   ```
-- **Windows** :
+- **Sur Windows** :
   ```cmd
   python -m venv .venv
   .venv\Scripts\activate.bat
   ```
 
-#### 3. Installation des dépendances et exécution
+#### 3. Installation des dépendances
 ```bash
 pip install -r requirements.txt
+```
+
+#### 4. Lancement de l'application
+```bash
 python app.py
 ```
 
 ---
 
-### Option 4 : Compilation d'un Exécutable Autonome
+### Méthode 4 : Compilation d'un Exécutable Autonome Local
 
-Pour générer un exécutable binaire autonome localement :
+Pour générer vous-même un fichier exécutable autonome (`.exe` sur Windows ou binaire sous Linux) à partir du code source :
+
 ```bash
 python build_exe.py
 ```
-Le fichier binaire généré sera disponible dans le dossier `dist/`.
+Le fichier exécutable résultant sera automatiquement placé dans le répertoire `dist/`.
 
 ---
 
-## Architecture du Projet
+## Fonctionnalités Principales
 
-```text
-geestu-pic/
-├── app.py                  # Point d'entrée principal de l'application
-├── build_exe.py            # Script de compilation autonome (PyInstaller)
-├── launch.bat              # Script de lancement automatique pour Windows
-├── launch.sh               # Script de lancement automatique pour Linux
-├── requirements.txt        # Liste des dépendances Python
-├── LICENSE                 # Licence logicielle (MIT)
-├── README.md               # Documentation du projet
-└── src/
-    ├── converter.py        # Module de conversion d'images BMP vers PNG
-    ├── validator.py        # Module de validation d'intégrité du dataset
-    ├── organizer.py        # Module d'organisation des répertoires
-    ├── renamer.py          # Module de renommage séquentiel
-    ├── splitter.py         # Module de découpage du dataset (train/val/test)
-    ├── i18n.py             # Module d'internationalisation
-    └── ui/
-        ├── theme.py        # Système de design et gestion des thèmes
-        ├── widgets.py      # Composants graphiques réutilisables
-        ├── icons.py        # Vectoriel et éléments visuels
-        └── panels/         # Vues et panneaux graphiques de l'interface
-```
+### Traitement et Conversion d'Images
+- Conversion batch des images microscopiques du format BMP vers PNG sans perte de qualité.
+- Maintien strict de la résolution et de la fidélité des pixels d'origine.
+- Exécution multithreadée asynchrone garantissant une interface fluide durant les traitements longs.
+
+### Gestion et Synchronisation des Annotations
+- Association et synchronisation automatique des fichiers d'annotation XML avec leurs images respectives.
+- Séparation structurée dans des répertoires distincts `images/` et `annotations/`.
+
+### Outils de Gestion de Dataset
+- **Validation d'Intégrité** : Vérification de la correspondance 1:1 entre les images et leurs annotations XML.
+- **Organisation & Renommage** : Normalisation et renommage séquentiel des fichiers du jeu de données.
+- **Partitionnement (Split)** : Répartition paramétrable des données en sous-ensembles d'entraînement (`train`), de validation (`val`) et de test (`test`).
 
 ---
 
 ## Technologies Utilisées
 
-| Technologie | Rôle dans le projet |
-| :--- | :--- |
-| **Python 3** | Langage de programmation principal |
-| **Tkinter / CustomTkinter** | Interface graphique utilisateur (GUI) |
-| **Pillow (PIL)** | Traitement et conversion des images d'entrée/sortie |
-| **Pathlib** | Gestion de la compatibilité des chemins de fichiers multiplateformes |
-| **Threading** | Traitement asynchrone non-bloquant des opérations lourdes |
-| **PyInstaller** | Compilation en exécutables autonomes multiplateformes |
+| Composant | Technologie | Description |
+| :--- | :--- | :--- |
+| **Langage** | Python 3.8+ | Langage principal du projet |
+| **Interface Graphique** | Tkinter / CustomTkinter | Interface graphique utilisateur native |
+| **Traitement d'images** | Pillow (PIL) | Manipulation et conversion sans perte des images |
+| **Gestion des chemins** | Pathlib | Support natif multiplateforme (Windows / Linux) |
+| **Asynchronisme** | Threading | Exécution des tâches lourdes en arrière-plan |
+| **Compilation** | PyInstaller | Génération des fichiers exécutables autonomes |
 
 ---
 
 ## Contexte et Applications
 
-Ce logiciel s'inscrit dans les travaux de préparation de corpus de données microscopiques et d'imagerie médicale destinés à l'apprentissage automatique et à la vision par ordinateur :
+Ce logiciel est conçu pour simplifier la préparation de jeux de données en imagerie médicale et cellulaire :
 
-- Classification et segmentation des leucocytes (globules blancs).
+- Segmentation et classification des leucocytes (globules blancs).
 - Détection et comptage de cellules sanguines.
-- Normalisation de datasets hétérogènes pour modèles Deep Learning (YOLO, UNet, Mask R-CNN).
+- Normalisation de datasets d'apprentissage automatique (YOLO, UNet, Mask R-CNN).
 
 ---
 
@@ -152,4 +147,4 @@ Ce logiciel s'inscrit dans les travaux de préparation de corpus de données mic
 Master 2 Informatique — Génie Logiciel  
 
 ### Licence
-Ce projet est distribué sous la licence **MIT**. Consulter le fichier `LICENSE` pour plus de détails.
+Ce projet est sous licence **MIT**. Consulter le fichier `LICENSE` pour plus d'informations.
