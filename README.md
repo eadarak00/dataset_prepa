@@ -1,269 +1,155 @@
-# LISC Image Converter — BMP to PNG
+# Dataset Preparation Tool (Geestu-Pic)
 
-Application desktop développée en Python permettant de convertir automatiquement les images microscopiques du dataset **LISC (Lymphocyte Image Segmentation Collection)** du format **BMP** vers **PNG**, tout en conservant les annotations associées au format XML.
+Application desktop de préparation, normalisation et structuration de jeux de données d'images médicales et biologiques (notamment le dataset **LISC - Lymphocyte Image Segmentation Collection**).
 
-Ce projet s'inscrit dans un pipeline de **préparation et normalisation de datasets d'images médicales** destinés à l'entraînement de modèles d'intelligence artificielle en vision par ordinateur.
-
----
-
-# Objectifs du projet
-
-Les datasets d'images médicales utilisent souvent des formats différents :
-
-* BMP pour LISC
-* JPEG/JPG pour certains datasets publics
-* PNG pour les pipelines IA modernes
-
-Cette application permet de :
-
-✅ Convertir les images BMP en PNG sans perte de qualité
-✅ Préserver les annotations XML associées
-✅ Organiser automatiquement les données converties
-✅ Fournir une interface graphique simple pour les utilisateurs non techniques
+Ce logiciel permet d'automatiser le traitement des images microscopiques (conversion BMP vers PNG sans perte), la gestion synchrone des fichiers d'annotations XML, la validation de structure, l'organisation automatique ainsi que la division des données en sous-ensembles d'entraînement, de validation et de test (train / val / test).
 
 ---
 
-# Fonctionnalités
+## Objectifs et Fonctionnalités
 
-## Conversion d'images
+### Conversion d'Images & Traitement Asynchrone
+- Conversion batch des images du format BMP vers PNG sans perte de qualité.
+- Préservation intégrale des résolutions originales.
+- Exécution asynchrone multithreadée garantissant une interface fluide sans blocage.
 
-* Sélection du dossier contenant les images `.bmp`
-* Conversion automatique :
+### Maintien de l'Intégrité des Annotations
+- Synchronisation automatique entre les images converties (`.png`) et leurs annotations associées (`.xml`).
+- Structuration automatique des répertoires de sortie (`images/` et `annotations/`).
 
-```
-image.bmp → image.png
-```
-
-* Conservation de la résolution originale
-* Compression PNG sans perte
-
----
-
-## Gestion des annotations
-
-Pour chaque image convertie :
-
-```
-lisc_0001.bmp
-lisc_0001.xml
-```
-
-devient :
-
-```
-lisc_0001.png
-lisc_0001.xml
-```
-
-La relation image/annotation est donc conservée.
+### Outils de Préparation de Dataset
+- **Validation de Dataset** : Vérification de la correspondance 1:1 entre images et annotations.
+- **Organisation & Renommage** : Renommage séquentiel et structuré des éléments du dataset.
+- **Division de Dataset (Split)** : Répartition personnalisée des données en ensembles `train`, `val` et `test`.
 
 ---
 
-## Interface graphique
+## Installation et Utilisation
 
-L'application propose :
+L'application est compatible avec les systèmes **Windows** et **Linux**.
 
-* Sélecteur de dossier source
-* Sélecteur de dossier destination
-* Barre de progression
-* Statut de conversion
-* Messages de succès et d'erreur
+### Option 1 : Exécutable Autonome (Recommandé pour utilisateurs non-techniciens)
+
+Cette option ne nécessite aucune installation préalable de Python ou de dépendances.
+
+1. Téléchargez la dernière version correspondant à votre système d'exploitation depuis la section **Releases** du dépôt GitHub :
+   - **Windows** : `GeestuPic-Windows.exe`
+   - **Linux** : `GeestuPic-Linux`
+2. Exécutez le fichier téléchargé pour lancer l'application immédiatement.
 
 ---
 
-# Aperçu de l'application
+### Option 2 : Lancement Automatique via Script (Utilisateurs du dépôt)
 
-```
-+---------------------------------------+
-|       LISC BMP → PNG Converter        |
-+---------------------------------------+
-
-Dossier source BMP :
-
-[ /datasets/lisc/train       ] [Choisir]
-
-
-Dossier sortie :
-
-[ /datasets/processed       ] [Choisir]
-
-
-Progression :
-
-████████████████ 100%
-
-
-171/171 images converties
-
-
-              [ Convertir ]
-
-+---------------------------------------+
+#### Sur Windows
+Exécutez le script d'initialisation automatique :
+```cmd
+launch.bat
 ```
 
----
-
-# Architecture du projet
-
-```
-lisc_converter/
-
-│
-├── app.py
-│   └── Interface graphique Tkinter
-│
-├── src/
-│   └── converter.py
-│       └── Module de conversion BMP → PNG
-│
-├── requirements.txt
-└── README.md
-```
-
----
-
-# Technologies utilisées
-
-| Technologie | Utilisation           |
-| ----------- | --------------------- |
-| Python 3    | Langage principal     |
-| Tkinter     | Interface graphique   |
-| Pillow      | Traitement des images |
-| pathlib     | Gestion des fichiers  |
-| threading   | Conversion asynchrone |
-
----
-
-# Installation & Lancement Simplifiés (Windows & Linux)
-
-L'application est conçue pour être accessible à **tous les utilisateurs**, qu'ils soient développeurs ou non-techniciens.
-
----
-
-## ⚡ Option 1 : Téléchargement direct (Aucune installation / Sans Python)
-
-> **Destiné aux utilisateurs finaux (Non-techniciens, Chercheurs, Biologistes)**
-
-1. Allez sur la page des **[Releases GitHub](https://github.com/eadarak00/dataset_prepa/releases)**.
-2. Téléchargez la version correspondant à votre système :
-   - **Windows** : Téléchargez `GeestuPic-Windows.exe`
-   - **Linux** : Téléchargez `GeestuPic-Linux`
-3. **Double-cliquez** sur le fichier pour lancer l'application immédiatement !
-*(Aucune installation de Python ni de dépendance n'est requise).*
-
----
-
-## 🚀 Option 2 : Lancement en 1 clic via Script
-
-> **Destiné aux utilisateurs ayant cloné le projet**
-
-### 🪟 Sur Windows :
-Double-cliquez sur le fichier **`launch.bat`** :
-*(Le script crée l'environnement virtuel, installe automatiquement les dépendances et lance l'interface).*
-
-### 🐧 Sur Linux / macOS :
-Ouvrez un terminal et exécutez :
+#### Sur Linux
+Rendez le script exécutable et lancez-le :
 ```bash
+chmod +x launch.sh
 ./launch.sh
 ```
+*Le script se charge de créer l'environnement virtuel `.venv`, d'installer les dépendances requises et d'exécuter l'application.*
 
 ---
 
-## 🐍 Option 3 : Lancement manuel via Python
+### Option 3 : Lancement Manuel via Python
 
+#### 1. Clonage du dépôt
 ```bash
-# 1. Cloner le projet
 git clone https://github.com/eadarak00/dataset_prepa.git
 cd dataset_prepa
+```
 
-# 2. Créer et activer l'environnement virtuel
-python3 -m venv .venv
-source .venv/bin/activate  # Sur Windows: .venv\Scripts\activate.bat
+#### 2. Création et activation de l'environnement virtuel
+- **Linux / macOS** :
+  ```bash
+  python3 -m venv .venv
+  source .venv/bin/activate
+  ```
+- **Windows** :
+  ```cmd
+  python -m venv .venv
+  .venv\Scripts\activate.bat
+  ```
 
-# 3. Installer et lancer
+#### 3. Installation des dépendances et exécution
+```bash
 pip install -r requirements.txt
 python app.py
 ```
 
 ---
 
-## 📦 Option 4 : Compiler votre propre exécutable local
+### Option 4 : Compilation d'un Exécutable Autonome
 
-Pour générer vous-même un fichier `.exe` ou un binaire Linux :
+Pour générer un exécutable binaire autonome localement :
 ```bash
 python build_exe.py
 ```
-Le fichier généré sera disponible dans le dossier **`dist/`**.
+Le fichier binaire généré sera disponible dans le dossier `dist/`.
 
 ---
 
-## Étapes
+## Architecture du Projet
 
-### 1. Choisir le dossier source
-
-Exemple :
-
-```
-datasets/raw/lisc/train
-```
-
-Contenant :
-
-```
-lisc_0001.bmp
-lisc_0001.xml
-lisc_0002.bmp
-lisc_0002.xml
-```
-
----
-
-### 2. Choisir le dossier destination
-
-Exemple :
-
-```
-datasets/processed/lisc/train
+```text
+geestu-pic/
+├── app.py                  # Point d'entrée principal de l'application
+├── build_exe.py            # Script de compilation autonome (PyInstaller)
+├── launch.bat              # Script de lancement automatique pour Windows
+├── launch.sh               # Script de lancement automatique pour Linux
+├── requirements.txt        # Liste des dépendances Python
+├── LICENSE                 # Licence logicielle (MIT)
+├── README.md               # Documentation du projet
+└── src/
+    ├── converter.py        # Module de conversion d'images BMP vers PNG
+    ├── validator.py        # Module de validation d'intégrité du dataset
+    ├── organizer.py        # Module d'organisation des répertoires
+    ├── renamer.py          # Module de renommage séquentiel
+    ├── splitter.py         # Module de découpage du dataset (train/val/test)
+    ├── i18n.py             # Module d'internationalisation
+    └── ui/
+        ├── theme.py        # Système de design et gestion des thèmes
+        ├── widgets.py      # Composants graphiques réutilisables
+        ├── icons.py        # Vectoriel et éléments visuels
+        └── panels/         # Vues et panneaux graphiques de l'interface
 ```
 
 ---
 
-### 3. Cliquer sur "Convertir"
+## Technologies Utilisées
 
-L'application génère :
-
-```
-datasets/processed/lisc/train/
-
-├── images/
-│
-├── lisc_0001.png
-├── lisc_0002.png
-│
-└── annotations/
-│
-├── lisc_0001.xml
-└── lisc_0002.xml
-```
+| Technologie | Rôle dans le projet |
+| :--- | :--- |
+| **Python 3** | Langage de programmation principal |
+| **Tkinter / CustomTkinter** | Interface graphique utilisateur (GUI) |
+| **Pillow (PIL)** | Traitement et conversion des images d'entrée/sortie |
+| **Pathlib** | Gestion de la compatibilité des chemins de fichiers multiplateformes |
+| **Threading** | Traitement asynchrone non-bloquant des opérations lourdes |
+| **PyInstaller** | Compilation en exécutables autonomes multiplateformes |
 
 ---
 
-# Contexte scientifique
+## Contexte et Applications
 
-Ce projet est utilisé dans le cadre de la préparation d'un corpus d'images sanguines pour des tâches de :
+Ce logiciel s'inscrit dans les travaux de préparation de corpus de données microscopiques et d'imagerie médicale destinés à l'apprentissage automatique et à la vision par ordinateur :
 
-* Détection de cellules sanguines
-* Classification des leucocytes
-* Segmentation cellulaire
-* Annotation assistée par intelligence artificielle
-
+- Classification et segmentation des leucocytes (globules blancs).
+- Détection et comptage de cellules sanguines.
+- Normalisation de datasets hétérogènes pour modèles Deep Learning (YOLO, UNet, Mask R-CNN).
 
 ---
 
-# Auteur
+## Licence & Auteur
 
-**El Hadji Abdou DRAME**
+### Auteur
+**El Hadji Abdou DRAME**  
+Master 2 Informatique — Génie Logiciel  
 
-Master 2 Informatique — Génie Logiciel
-
-
+### Licence
+Ce projet est distribué sous la licence **MIT**. Consulter le fichier `LICENSE` pour plus de détails.
