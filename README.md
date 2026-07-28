@@ -134,55 +134,70 @@ lisc_converter/
 
 ---
 
-# Installation
+# Installation & Lancement (Multiplateforme)
 
-##  Cloner le projet
+L'application est 100% compatible **Windows** et **Linux / macOS**.
 
+---
+
+## 🚀 Méthode 1 : Lancement rapide en 1 clic (Recommandé)
+
+### 🪟 Sur Windows :
+Double-cliquez simplement sur le fichier **`launch.bat`** (ou lancez-le en invite de commande) :
+```cmd
+launch.bat
+```
+*(Le script crée l'environnement virtuel `.venv`, installe les dépendances et lance l'application automatiquement).*
+
+---
+
+### 🐧 Sur Linux / macOS :
+Rendez le script exécutable et lancez **`launch.sh`** :
 ```bash
-git clone https://github.com/votre-user/lisc-converter.git
-
-cd lisc-converter
+chmod +x launch.sh
+./launch.sh
 ```
 
 ---
 
-## 2. Créer un environnement virtuel
+## 🐍 Méthode 2 : Lancement manuel via Python
 
+### 1. Cloner le projet
 ```bash
-python3 -m venv .venv
+git clone https://github.com/eadarak00/dataset_prepa.git
+cd dataset_prepa
 ```
 
-Activation :
+### 2. Créer et activer l'environnement virtuel
+- **Linux / macOS :**
+  ```bash
+  python3 -m venv .venv
+  source .venv/bin/activate
+  ```
+- **Windows :**
+  ```cmd
+  python -m venv .venv
+  .venv\Scripts\activate.bat
+  ```
 
-Linux :
-
-```bash
-source .venv/bin/activate
-```
-
-Windows :
-
-```bash
-.venv\Scripts\activate
-```
-
----
-
-## 3. Installer les dépendances
-
+### 3. Installer les dépendances & Lancer
 ```bash
 pip install -r requirements.txt
+python app.py
 ```
 
 ---
 
-# Utilisation
+## 📦 Méthode 3 : Générer un exécutable autonome (.exe / binaire Linux)
 
-Lancer l'application :
+Pour distribuer l'application sous forme de fichier `.exe` (Windows) ou binaire (Linux) ne nécessitant **aucune installation de Python** :
 
 ```bash
-python app.py
+pip install pyinstaller
+pyinstaller --noconfirm --onefile --windowed --name GeistuPic app.py
 ```
+L'exécutable généré se trouve dans le dossier **`dist/`**.
+*(Une action GitHub Actions `.github/workflows/build.yml` est également configurée pour compiler automatiquement les exécutables lors des releases).*
 
 ---
 
