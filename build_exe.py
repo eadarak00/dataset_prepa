@@ -16,6 +16,12 @@ def build():
         print("[INFO] PyInstaller non trouvé. Installation en cours...")
         subprocess.check_call([sys.executable, "-m", "pip", "install", "pyinstaller"])
     
+    # Exclude unused heavy standard library modules to reduce binary size (Mo)
+    excludes = [
+        "unittest", "doctest", "pydoc", "sqlite3",
+        "curses", "setuptools", "distutils", "tkinter.test"
+    ]
+    
     # Base Command
     cmd = [
         "pyinstaller",
@@ -25,6 +31,12 @@ def build():
         "--noupx",
         "--name", "GeestuPic"
     ]
+    
+    for exc in excludes:
+        cmd.extend(["--exclude-module", exc])
+        
+    if not sys.platform.startswith("win"):
+        cmd.append("--strip")
     
     # Add version info on Windows if file exists
     import os
