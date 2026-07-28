@@ -1,0 +1,10 @@
+# GitHub CODEOWNERS
+# Security and approval policies for main branch
+
+# Global code ownership
+* @eadarak00
+
+# Critical modules
+/src/ @eadarak00
+/app.py @eadarak00
+/.github/ @eadarak00

@@ -1,0 +1,12 @@
+# OWNERS definition for Geestu-Pic repository
+# Governs access, approvals, and maintainership for the main branch
+
+approvers:
+  - eadarak00
+
+reviewers:
+  - eadarak00
+
+labels:
+  - security
+  - core-review
